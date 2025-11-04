@@ -1,0 +1,77 @@
+/* Styles pour le composant de carte de prix réutilisable */
+
+.pricing-card {
+    width: 300px;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ccc;
+    padding: 20px;
+    text-align: left;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card .title {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.pricing-card .price {
+    font-size: 18px;
+    color: #28a745;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.pricing-card .features {
+    list-style: none;
+    padding-left: 0;
+    margin: 20px 0;
+}
+
+.pricing-card .features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    color: #666;
+}
+
+.pricing-card .features li:last-child {
+    border-bottom: none;
+}
+
+.pricing-card .btn {
+    background: #007bff;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    margin-top: 20px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.pricing-card .btn:hover {
+    background: #0056b3;
+}
+
+.pricing-card .btn:active {
+    transform: scale(0.98);
+}
+
+.pricing-card .btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Card - Composant Réutilisable</title>
+    <style>
+        .pricing-card {
+            width: 300px;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+            text-align: left;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .pricing-card .price {
+            font-size: 18px;
+            color: #28a745;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .pricing-card .features {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        .pricing-card .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .pricing-card .features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-card .btn {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            margin-top: 20px;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .pricing-card .btn:hover {
+            background: #0056b3;
+        }
+
+        .pricing-card .btn:active {
+            transform: scale(0.98);
+        }
+
+        .pricing-card .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; font-family: Arial, sans-serif;">Exemples de Cartes de Prix</h1>
+    
+    <div id="pricing-container"></div>
+
+    <script>
+        /**
+         * Fonction pour créer une carte de prix réutilisable
+         * @param {Object} config - Configuration de la carte
+         * @param {string} config.title - Titre du plan
+         * @param {string} config.price - Prix du plan
+         * @param {Array<string>} config.features - Liste des fonctionnalités
+         * @param {string} config.buttonText - Texte du bouton
+         * @param {Function} config.onButtonClick - Fonction appelée au clic sur le bouton
+         * @returns {HTMLElement} - Élément HTML de la carte
+         */
+        function createPricingCard(config) {
+            const {
+                title = "Basic Plan",
+                price = "$9.99 /month",
+                features = [],
+                buttonText = "Start Trial",
+                onButtonClick = null
+            } = config;
+
+            // Créer le conteneur principal
+            const card = document.createElement('div');
+            card.className = 'pricing-card';
+
+            // Créer le titre
+            const titleElement = document.createElement('h2');
+            titleElement.className = 'title';
+            titleElement.textContent = title;
+
+            // Créer le prix
+            const priceElement = document.createElement('p');
+            priceElement.className = 'price';
+            priceElement.textContent = price;
+
+            // Créer la liste des fonctionnalités
+            const featuresList = document.createElement('ul');
+            featuresList.className = 'features';
+            
+            features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+
+            // Créer le bouton
+            const button = document.createElement('button');
+            button.className = 'btn';
+            button.textContent = buttonText;
+            
+            // Ajouter la fonctionnalité au bouton
+            if (onButtonClick && typeof onButtonClick === 'function') {
+                button.addEventListener('click', onButtonClick);
+            } else {
+                button.addEventListener('click', function() {
+                    alert(`Vous avez sélectionné le plan: ${title}`);
+                });
+            }
+
+            // Assembler tous les éléments
+            card.appendChild(titleElement);
+            card.appendChild(priceElement);
+            card.appendChild(featuresList);
+            card.appendChild(button);
+
+            return card;
+        }
+
+        // Exemples d'utilisation
+        const container = document.getElementById('pricing-container');
+        
+        // Carte 1: Basic Plan
+        const basicCard = createPricingCard({
+            title: "Basic Plan",
+            price: "$9.99 /month",
+            features: [
+                "1 GB Storage",
+                "Basic Support",
+                "All Core Features"
+            ],
+            buttonText: "Start Trial",
+            onButtonClick: function() {
+                console.log("Basic Plan sélectionné!");
+                alert("Inscription au Basic Plan en cours...");
+            }
+        });
+        container.appendChild(basicCard);
+
+        // Carte 2: Pro Plan
+        const proCard = createPricingCard({
+            title: "Pro Plan",
+            price: "$19.99 /month",
+            features: [
+                "10 GB Storage",
+                "Priority Support",
+                "All Core Features",
+                "Advanced Analytics"
+            ],
+            buttonText: "Get Started",
+            onButtonClick: function() {
+                console.log("Pro Plan sélectionné!");
+                alert("Inscription au Pro Plan en cours...");
+            }
+        });
+        container.appendChild(proCard);
+
+        // Carte 3: Enterprise Plan
+        const enterpriseCard = createPricingCard({
+            title: "Enterprise Plan",
+            price: "$49.99 /month",
+            features: [
+                "Unlimited Storage",
+                "24/7 Support",
+                "All Features",
+                "Advanced Analytics",
+                "Custom Integrations"
+            ],
+            buttonText: "Contact Sales",
+            onButtonClick: function() {
+                console.log("Enterprise Plan sélectionné!");
+                alert("Redirection vers notre équipe commerciale...");
+            }
+        });
+        container.appendChild(enterpriseCard);
+    </script>
+</body>
+</html>
+
+
